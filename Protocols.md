@@ -69,6 +69,7 @@ Source: http://bioinformatics-core-shared-training.github.io/cruk-bioinf-sschool
 
 # Create a reference panel #
 <a name="ref_panel"/>
+
 ## Download VCF files from the 1000 Genome Project Phase 3 ##
 
 VCF files from the 1000 Genome Project Phase 3 aligned against GRCh38/hg38:
@@ -124,10 +125,10 @@ Then, it builds a nested list that contains observed alleles at SNPs positions t
 
 We run the script with the following arguments and flags:
 
-`python3 MAKE_OBS_TAB.py SRR6676163.bam chr21_EUR_panel.impute.legend chr21
+`python3 MAKE_OBS_TAB.py SRR6676163.bam chr21_EUR_panel.impute.legend
 --samtools-dir ../samtools-1.10 --min-bq 30 --min-mq 30 --max-cov 0 --verbose`,
 
-where the first argument is the filename of the BAM file, containing reads mapped to a reference sequence. The second argument is the filename of the IMPUTE2 legend file, which lists the SNPs positions. The third argument, chr21 stands for the Chromosome ID of the chromosome that we want to study. In addition, we used the following flags:
+where the first argument is the filename of the BAM file, containing reads mapped to a reference sequence. The second argument is the filename of the IMPUTE2 legend file, which lists the SNPs positions. In addition, we used the following flags:
 
 ` --min-bq <integer> ` _Minimum base quaility for observations._
 
@@ -135,9 +136,7 @@ where the first argument is the filename of the BAM file, containing reads mappe
 
 ` --max-cov <integer> ` _Maximum coverage to allow (inclusive). Setting it to zero removes the limit._
 
-` --verbose ` _Print debug information._
-
-` --samtools-dir <directory name> ` _The directory where samtools are installed._
+* In order to use the script, the Python module Pysam must be present. Pysam is a lightweight wrapper of the htslib C-API, allowing our script to read SAM/BAM files. For more information check [ pysam-developers / pysam ](https://github.com/pysam-developers/pysam) and also [pysam: htslib interface for python](https://pysam.readthedocs.io/en/latest/index.html).
 
 # Build a dictionary that lists pairs/triplets of SNPs and gives their log-likelihood BPH/SPH ratio. #
 
