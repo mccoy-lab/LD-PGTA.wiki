@@ -139,6 +139,7 @@ where the first argument is the filename of the BAM file, containing reads mappe
 `--min-mq` <INT> _Minimum mapping quaility for observations. Default value 30._
 
 `--max-depth` <FLOAT> _Maximum depth coverage to be considered (inclusive). Default value is 0, effectively removing the depth limit._
+
 `--output-filename` <FILENAME> _Output filename. The default filename is the same as the BAM filename, but with an extension of .obs.p ._
     
 
