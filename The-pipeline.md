@@ -144,19 +144,3 @@ where the first argument is the filename of the BAM file, containing reads mappe
     
 
 * In order to use the script, the Python module Pysam must be present. Pysam is a lightweight wrapper of the htslib C-API, allowing our script to read SAM/BAM files. For more information check [ pysam-developers / pysam ](https://github.com/pysam-developers/pysam) and also [pysam: htslib interface for python](https://pysam.readthedocs.io/en/latest/index.html).
-
-# Build a dictionary that lists pairs/triplets of SNPs and gives their log-likelihood BPH/SPH ratio. #
-
-`python3 MAKE_LLR_DICT.py SRR6676163.hg38.OBS.p chr21_EUR_panel.legend chr21_EUR_panel.hap' 
---method triplets --frag-length 200 --hap-length 1e5 --grade 25`
-
-where the first argument, SRR6676163.hg38.OBS.p is the filename of a pickle file created by MAKE_OBS_TAB.py. The second and third arguments refer to an IMPUTE2 legend file and hap file, containing our reference panel.  In addition, we used the following flags:
-
-`--method pairs/triplets` _Use the statistical models of pairs/triplet of SNPs._
-
-`--frag-length <integer>` _DNA fragments length. The LLR is calculated for SNPs separated by at least the fragment length. The default value is 200._
-
-`--hap-length <integer>` _Haplotype maximal length. The LLR is calculated for SNPs separated by at most the haplotype length. Setting the value to 0 removes the limit. The default value is 10^5._
-
-`--grade <integer>` _Downgrade percentage for the overall observations. Default value is 100, meaning no downgrading._
-  
