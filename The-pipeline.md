@@ -26,6 +26,12 @@ The complete GRCh38/hg38 (UCSC release, Dec. 2013) reference genome, which inclu
 `wget 'http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz'`\
 `gunzip hg38.fa.gz`
 
+## Creating the fasta index file ##
+
+We use the faidx command in Samtools to prepare the FASTA index file. This file describes byte offsets in the FASTA file for each contig, allowing us to compute exactly where to find a particular reference base at specific genomic coordinates in the FASTA file.
+
+`samtools faidx ref.fasta`
+
 ## Create Reference Index ##
 For sequences made out of fragments shorter than 70bp we use the software bwa. The reference index is created from the genome reference by executing:
 
