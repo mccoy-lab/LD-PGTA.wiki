@@ -28,7 +28,7 @@ The complete GRCh38/hg38 (UCSC release, Dec. 2013) reference genome, which inclu
 
 ## Creating the fasta index file ##
 
-We use the faidx command in Samtools to prepare the FASTA index file. This file describes byte offsets in the FASTA file for each contig, allowing us to compute exactly where to find a particular reference base at specific genomic coordinates in the FASTA file.
+We use the faidx command in Samtools to prepare the FASTA index file. This index file gives byte offsets in the FASTA file for each contig. Thus, it allows us to compute exactly where to find a particular reference base at specific genomic coordinates in the FASTA file.
 
 `samtools faidx ref.fasta`
 
