@@ -93,7 +93,7 @@ Here we create a reference panel using BCFtools.  First, the reference panel is 
 `bcftools view \`\
 `ALL.chr21.shapeit2_integrated_snvindels_v2a_27022019.GRCh38.phased.vcf.gz \`\
 `--samples-file EUR_indv_phase3.txt \`\
-`--exclude-types indels,mnps,ref,bnd,other\`\
+`--exclude-types indels,mnps,ref,bnd,other \`\
 `--min-alleles 2 \`\
 `--max-alleles 2 \`\
 `--min-af 0.02 \`\
@@ -104,7 +104,7 @@ Here we create a reference panel using BCFtools.  First, the reference panel is 
 
 The arguments that were used:
 
-`--sample-file EUR_indv_phase3.txt` _File of sample names to include with one sample per line. The sample order is updated to reflect that given in the input file._
+`--samples-file EUR_indv_phase3.txt` _File of sample names to include with one sample per line. The sample order is updated to reflect that given in the input file._
 
 `--exclude-types indels,mnps,ref,bnd,other` _Select only sites with SNP variants across all samples, by excluding any other type. Types are determined by comparing the REF and ALT alleles in the VCF record not INFO tags._
 
