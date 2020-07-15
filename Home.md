@@ -132,10 +132,9 @@ Then, it builds a nested list that contains observed alleles at SNPs positions t
 
 We run the script with the following arguments and flags:
 
-`python3 MAKE_OBS_TAB.py SRR6676163.bam chr21_EUR_panel.impute.legend
---samtools-dir ../samtools-1.10 --min-bq 30 --min-mq 30 --max-cov 0 --verbose`,
+`python3 MAKE_OBS_TAB.py SRR6676163.bam EUR_panel.chr21.legend --min-bq 30 --min-mq 30 --max-depth 0 --handle-multiple-observations all`,
 
-where the first argument is the filename of the BAM file, containing reads mapped to a reference sequence. The second argument is the filename of the IMPUTE2 legend file, which lists the SNPs positions. In addition, we used the following flags:
+where the first argument is the filename of the BAM file, containing reads mapped to a reference sequence. The second argument is the filename of the IMPUTE2 legend file, which lists the SNPs positions. In addition, the following flags are supported:
 
 `--fasta_filename` <FILENAME> _The faidx-indexed reference file in the FASTA format. Supplying a reference file will reduce false SNPs caused by misalignments using the Base Alignment Quality (BAQ) method described in the paper “Improving SNP discovery by base alignment quality”, Heng Li, Bioinformatics, Volume 27, Issue 8._
 
@@ -154,4 +153,16 @@ where the first argument is the filename of the BAM file, containing reads mappe
 
 # Builds a dictionary that lists LD blocks and gives their BPH/SPH LLR. # 
 <a name="aneuploidy_test"/>
-The script ANEUPLOIDY_TEST.py builds a dictionary that lists linkage disequilibrium (LD) blocks that contain at least two reads and gives the associated log-likelihood BPH/SPH ratio (LLR). BPH (Both Parental Homologs) correspond to the presence of three unmatched haplotypes, while SPH (Single Parental Homolog). In addition, the dictionary is analyzed and summary statistics are reported. The summary includes the mean LLR, the standard error, number of informative LD blocks and fraction of LD blocks with a negative LLR.
+The script ANEUPLOIDY_TEST.py builds a dictionary that lists linkage disequilibrium (LD) blocks that contain at least two reads and gives the associated log-likelihood BPH/SPH ratio (LLR); BPH (Both Parental Homologs) correspond to the presence of three unmatched haplotypes, while SPH (Single Parental Homolog). In addition, the dictionary is analyzed and summary statistics are reported. The summary includes the mean LLR, the standard error, number of informative LD blocks and fraction of LD blocks with a negative LLR.
+
+We run the script with the following arguments and flags:
+
+`python3 ANEUPLOIDY_TEST.py SRR6676163.obs.p EUR_panel.chr21.legend EUR_panel.chr21.hap ----block-size 50000 --min-reads 2 --max-reads 18`,
+
+where the first argument is the filename of a pickle file created by MAKE_OBS_TAB, containing base observations at known SNP positions. The second argument is the filename of the IMPUTE2 legend file, which lists the SNPs in our reference panel. The third required argument is the filename of the IMPUTE2 haplotype file, which lists the haplotypes in our reference panel. In addition, the following flags are supported:
+
+`--block-size INT` _Specifies the typical size of the LD block. The default value is 10^5._
+`--offset INT` Shifts all the LD blocks by the requested base pairs. The default value is 0._
+`--min-reads INT` Takes into account only LD blocks with at least INT alleles. The default value is 2._
+`--max-reads INT` _Selects up to INT reads from each LD blocks. The reads in each block are ranked by a ranking algorithm and only those with the highest rank are selected. The default value is 16._
+`--output-filename <FILENAME>` _The output filename. The default is the input filename with the extension ".obs.p" replaced by ".LLR.p"._
