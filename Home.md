@@ -163,9 +163,9 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 
 `--block-size INT` _Specifies the typical size of the LD block. The default value is 10^5._
 
-`--offset INT` Shifts all the LD blocks by the requested base pairs. The default value is 0._
+`--offset INT` _Shifts all the LD blocks by the requested base pairs. The default value is 0._
 
-`--min-reads INT` Takes into account only LD blocks with at least INT alleles. The default value is 2._
+`--min-reads INT` _Takes into account only LD blocks with at least INT alleles. The default value is 2._
 
 `--max-reads INT` _Selects up to INT reads from each LD blocks. The reads in each block are ranked by a ranking algorithm and only those with the highest rank are selected. The default value is 16._
 
