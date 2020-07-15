@@ -2,7 +2,7 @@
 [Sequence Alignment](#seq_alignment) \
 [Create a reference panel](#ref_panel) \
 [Build a table of observed bases at SNP positions](#obs_tab) \
-[Builds a dictionary that lists LD blocks and gives their BPH/SPH LLR.](#aneuploidy_test)
+[Build a dictionary that lists LD blocks and gives their BPH/SPH LLR.](#aneuploidy_test)
 
 # Sequence Alignment #
 <a name="seq_alignment"/>
@@ -154,3 +154,4 @@ where the first argument is the filename of the BAM file, containing reads mappe
 
 # Builds a dictionary that lists LD blocks and gives their BPH/SPH LLR. # 
 <a name="aneuploidy_test"/>
+The script ANEUPLOIDY_TEST.py builds a dictionary that lists linkage disequilibrium (LD) blocks that contain at least two reads and gives the associated log-likelihood BPH/SPH ratio (LLR). BPH (Both Parental Homologs) correspond to the presence of three unmatched haplotypes, while SPH (Single Parental Homolog). In addition, the dictionary is analyzed and summary statistics are reported. The summary includes the mean LLR, the standard error, number of informative LD blocks and fraction of LD blocks with a negative LLR.
