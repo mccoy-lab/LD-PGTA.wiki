@@ -2,6 +2,7 @@
 [Sequence Alignment](#seq_alignment)  
 [Create a reference panel](#ref_panel)  
 [Build a table of observed bases at SNP positions](#obs_tab)
+[Builds a dictionary that lists LD blocks and gives the associated log-likelihood BPH/SPH ratio.](#aneuploidy_test)
 
 # Sequence Alignment #
 <a name="seq_alignment"/>
