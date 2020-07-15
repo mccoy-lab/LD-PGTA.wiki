@@ -138,15 +138,15 @@ where the first argument is the filename of the BAM file, containing reads mappe
 
 `--fasta_filename` <FILENAME> _The faidx-indexed reference file in the FASTA format. Supplying a reference file will reduce false SNPs caused by misalignments using the Base Alignment Quality (BAQ) method described in the paper “Improving SNP discovery by base alignment quality”, Heng Li, Bioinformatics, Volume 27, Issue 8._
 
-`--handle-multiple-observations` <all/first/random/skip> _We expect to observe at most a single base per SNP. When encountering an exception the default behavior is to skip the SNP. However, a few alternative options to handle multiple observations are available: (a) take the first observed base, (b) pick randomly an observed base and (c) keep all the observed bases._
+`--handle-multiple-observations <all/first/random/skip>` _We expect to observe at most a single base per SNP. When encountering an exception the default behavior is to skip the SNP. However, a few alternative options to handle multiple observations are available: (a) take the first observed base, (b) pick randomly an observed base and (c) keep all the observed bases._
 
-`--min-bq` <INT> _Minimum base quaility for observations. Default value is 30._
+`--min-bq  <INT>` _Minimum base quaility for observations. Default value is 30._
 
-`--min-mq` <INT> _Minimum mapping quaility for observations. Default value 30._
+`--min-mq <INT>`  _Minimum mapping quaility for observations. Default value 30._
 
-`--max-depth` <FLOAT> _Maximum depth coverage to be considered (inclusive). Default value is 0, effectively removing the depth limit._
+`--max-depth <FLOAT>` _Maximum depth coverage to be considered (inclusive). Default value is 0, effectively removing the depth limit._
 
-`--output-filename` <FILENAME> _Output filename. The default filename is the same as the BAM filename, but with an extension of .obs.p ._
+`--output-filename <FILENAME>` _Output filename. The default filename is the same as the BAM filename, but with an extension of .obs.p ._
     
 
 * In order to use the script, the Python module Pysam must be present. Pysam is a lightweight wrapper of the htslib C-API, allowing our script to read SAM/BAM files. For more information check [ pysam-developers / pysam ](https://github.com/pysam-developers/pysam) and also [pysam: htslib interface for python](https://pysam.readthedocs.io/en/latest/index.html).
