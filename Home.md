@@ -111,7 +111,7 @@ The arguments that were used:
 
 `--min-alleles 2 --max-alleles 2` _Select only biallelic SNPs, by selecting sites with (at least and at most) two alleles listed in REF and ALT columns._
 
-`--min-af 0.1 ` _Minimum allele frequency (minor allele count / allele number)._
+`--min-af 0.1` _Minimum allele frequency (minor allele count / allele number)._
 
 `--phased --exclude 'AN!=2*N_SAMPLES'` _An IMPUTE reference-panel format requires phased data and bi-allelic sites. In order to make sure that no data is missing, sites that total number of alleles across all samples is not equal to twice the number of samples are excluded._
 
@@ -142,7 +142,7 @@ where the first argument is the filename of the BAM file, containing reads mappe
 
 `--min-bq  <INT>` _Minimum base quaility for observations. Default value is 30._
 
-`--min-mq <INT>`  _Minimum mapping quaility for observations. Default value 30._
+`--min-mq <INT>` _Minimum mapping quaility for observations. Default value 30._
 
 `--max-depth <FLOAT>` _Maximum depth coverage to be considered (inclusive). Default value is 0, effectively removing the depth limit._
 
