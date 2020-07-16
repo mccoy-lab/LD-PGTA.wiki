@@ -97,7 +97,7 @@ Here we create a reference panel using BCFtools.  First, the reference panel is 
 `--exclude-types indels,mnps,ref,bnd,other \`\
 `--min-alleles 2 \`\
 `--max-alleles 2 \`\
-`--min-af 0.02 \`\
+`--min-ac 1 \`\
 `--phased \`\
 `--exclude 'AN!=2*N_SAMPLES' \`\
 `--output-file chr21_EUR_panel.bcf \`\
@@ -111,7 +111,7 @@ The arguments that were used:
 
 `--min-alleles 2 --max-alleles 2` _Select only biallelic SNPs, by selecting sites with (at least and at most) two alleles listed in REF and ALT columns._
 
-`--min-af 0.1` _Minimum allele frequency (minor allele count / allele number)._
+`--min-ac` _Minimum (minor) allele count._
 
 `--phased --exclude 'AN!=2*N_SAMPLES'` _An IMPUTE reference-panel format requires phased data and bi-allelic sites. In order to make sure that no data is missing, sites that total number of alleles across all samples is not equal to twice the number of samples are excluded._
 
