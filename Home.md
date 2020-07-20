@@ -111,7 +111,7 @@ The arguments that were used:
 
 `--min-alleles 2 --max-alleles 2` _Select only biallelic SNPs, by selecting sites with (at least and at most) two alleles listed in REF and ALT columns._
 
-`--min-ac 1` _Select only SNPs with a minor allele count that reach the threshold._
+`--min-ac 1:minor` _Select only SNPs with a minor allele count that reach the threshold._
 
 `--phased --exclude 'AN!=2*N_SAMPLES'` _An IMPUTE reference-panel format requires phased data and bi-allelic sites. In order to make sure that no data is missing, sites that total number of alleles across all samples is not equal to twice the number of samples are excluded._
 
