@@ -40,7 +40,7 @@ For sequences made out of fragments shorter than 70bp we use the software bwa. T
 
 See [the article](https://dx.doi.org/10.1093%2Fbioinformatics%2Fbtp324) and the [documentation of the software for more details](https://github.com/lh3/bwa).
 
-For sequences made out of fragments shorter larger than 70bp we use the software minimap2. The reference index is created from the genome reference by executing: 
+For sequences made out of fragments larger than 70bp we use the software minimap2. The reference index is created from the genome reference by executing: 
 
 `minimap2 -x sr -d hg38.sr.mmi hg38.fa`
 
