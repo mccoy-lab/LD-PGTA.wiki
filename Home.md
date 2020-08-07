@@ -166,8 +166,8 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 
 `--offset <INT>` _Shifts all the LD blocks by the requested base pairs. The default value is 0._
 
-`--min-reads <INT>` _Takes into account only LD blocks with at least INT alleles. The default value is 2._
+`--min-reads <INT>` _Takes into account only LD blocks with at least INT reads, admitting non-zero rank. The default value is 2._
 
-`--max-reads <INT>` _Selects up to INT reads from each LD blocks. The reads in each block are ranked by a ranking algorithm and only those with the highest rank are selected. The default value is 16._
+`--max-reads <INT>` _Selects up to INT reads from each LD blocks. The reads in each block are selected in a descending order according to their rank. The default value is 16._
 
 `--output-filename <FILENAME>` _The output filename. The default is the input filename with the extension ".obs.p" replaced by ".LLR.p"._
