@@ -199,3 +199,13 @@ where the three first arguments are the filenames of observation tables created 
 `--handle-multiple-observations <all/first/random/skip>` _We expect to observe at most a single base per SNP. When encountering an exception the default behavior is to keep all the alleles. However, a few alternative options to handle multiple observations are available: (a) take the first observed base, (b) pick randomly an observed base and (c) skip the SNP._
 
 `--output-filename <FILENAME>` _The output filename. The default filename is a combination of three obs filenames._
+
+## Create haploid-like observation table using phased genotypes from VCF files.
+
+The script SIMULATE_OBS_TAB.py simulates two observation tables of a haploid, using phased genotypes from VCF files. Each observation table includes SNP positions, alleles in a genotype of an individual and their corresponding line number within the IMPUTE2 legend file. 
+
+We run the script with the following arguments and flags:
+
+`python SIMULATE_OBS_TAB.py ALL.chr21.shapeit2_integrated_snvindels_v2a_27022019.GRCh38.phased.vcf.gz chr21_EUR_panel.legend chr21 HG00097`
+
+where the first argument is the filename of a VCF file, containning phased genotypes. The second required argument is the filename of the IMPUTE2 legend file, which lists the SNPs positions. The thirds and forth arguemnts are the chromosome ID and sample ID, respectively. 
