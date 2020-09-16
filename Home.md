@@ -186,14 +186,16 @@ The script MIX_HAPLOIDS.py simulates observed bases at known SNP positions from 
 
 We run the script with the following arguments and flags:
 
-`python3 MIX_HAPLOIDS.py HAPLOID1.obs.p HAPLOID2.obs.p HAPLOID3.obs.p --depth 0.1 --read-length 150 --handle-multiple-observations all`,
+`python3 MIX_HAPLOIDS.py HAPLOID1.obs.p HAPLOID2.obs.p HAPLOID3.obs.p --depth 0.1 --read-length 150 --recombination-spots 0,0.2,0.4,0.6,0.8,1 --handle-multiple-observations all`,
 
 where the three first arguments are the filenames of observation tables created by MAKE_OBS_TAB for each haploid sequence. In addition, some of the following optional flags were used:
 
-`--depth <FLOAT>` _Specifies the typical size of the LD block. The default value is 10^5._
+`--depth <FLOAT>` _The average coverage for the whole chromosome.  Default value 0.1_
 
-`--read-length <INT>` _Shifts all the LD blocks by the requested base pairs. The default value is 0._
+`--read-length <INT>` _The number of base pairs (bp) sequenced from a DNA fragment. Default value 150._
 
-`--handle-multiple-observations <all/first/random/skip>` _Takes into account only LD blocks with at least INT reads, admitting non-zero rank. The default value is 2._
+`--recombination-spots <FLOAT/LIST>` _Introduces a transion between SPH and BPH along the chromosome. The location of the recombination spot is determined by a fraction, ranging between 0 to 1. Giving 0 and 1 as arguemnts means having the SPH and BPH senarios along the entire chromosome, respectively. In addition, giving a list of fractions, e.g. 0.2,0.4,0.6, would create a batch of simulations._
 
-`--output-filename <FILENAME>` _The output filename. The default filename is a combination of three obs filenames.
+`--handle-multiple-observations <all/first/random/skip>` _We expect to observe at most a single base per SNP. When encountering an exception the default behavior is to keep all the alleles. However, a few alternative options to handle multiple observations are available: (a) take the first observed base, (b) pick randomly an observed base and (c) skip the SNP._
+
+`--output-filename <FILENAME>` _The output filename. The default filename is a combination of three obs filenames._
