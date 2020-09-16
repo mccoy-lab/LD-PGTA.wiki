@@ -183,3 +183,17 @@ The script MIX_HAPLOIDS.py simulates observed bases at known SNP positions from 
 1. Trisomy with two matched haplotypes (‘single parental homolog’; SPH). 
 2. Three unmatched haplotypes (‘both parental homologs’; BPH). 
 3. Trisomy with recombination that is charecterized by a transition between SPH to BPH along the chromosome.   
+
+We run the script with the following arguments and flags:
+
+`python3 MIX_HAPLOIDS.py HAPLOID1.obs.p HAPLOID2.obs.p HAPLOID3.obs.p --depth 0.1 --read-length 150 --handle-multiple-observations all`,
+
+where the three first arguments are the filenames of observation tables created by MAKE_OBS_TAB for each haploid sequence. In addition, some of the following optional flags were used:
+
+`--depth <FLOAT>` _Specifies the typical size of the LD block. The default value is 10^5._
+
+`--read-length <INT>` _Shifts all the LD blocks by the requested base pairs. The default value is 0._
+
+`--handle-multiple-observations <all/first/random/skip>` _Takes into account only LD blocks with at least INT reads, admitting non-zero rank. The default value is 2._
+
+`--output-filename <FILENAME>` _The output filename. The default filename is a combination of three obs filenames.
