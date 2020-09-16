@@ -173,3 +173,13 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 `--max-reads <INT>` _Selects up to INT reads from each LD blocks. The reads in each block are selected in a descending order according to their rank. The default value is 16._
 
 `--output-filename <FILENAME>` _The output filename. The default is the input filename with the extension ".obs.p" replaced by ".LLR.p"._
+
+# Simulating sequences that manifest BPH and SPH scenarios #
+
+## Creating mixtures of haploid sequences ##
+
+
+The script MIX_HAPLOIDS.py simulates observed bases at known SNP positions from an aneuploid cell, based on mixtures of haploid sequences. The simulation supports three scenarios: 
+1. Trisomy with two matched haplotypes (‘single parental homolog’; SPH). 
+2. Three unmatched haplotypes (‘both parental homologs’; BPH). 
+3. Trisomy with recombination that is charecterized by a transition between SPH to BPH along the chromosome.   
