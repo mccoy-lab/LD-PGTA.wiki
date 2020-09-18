@@ -3,7 +3,7 @@
 [Create a reference panel](#ref_panel) \
 [Build a table of observed bases at SNP positions](#obs_tab) \
 [Build a table of LLRs at LD blocks along a chromosome](#aneuploidy_test) \ 
-
+[Simulating sequences that manifest BPH and SPH scenarios](#simulate)
 
 # Sequence Alignment #
 <a name="seq_alignment"/>
