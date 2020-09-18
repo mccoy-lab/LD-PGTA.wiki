@@ -2,8 +2,8 @@
 [Sequence Alignment](#seq_alignment) \
 [Create a reference panel](#ref_panel) \
 [Build a table of observed bases at SNP positions](#obs_tab) \
-[Build a table of LLRs at LD blocks along a chromosome](#aneuploidy_test) \
-[Simulating sequences that manifest BPH and SPH scenarios] (#simulate)
+[Build a table of LLRs at LD blocks along a chromosome](#aneuploidy_test) \ 
+[Simulating sequences that manifest BPH and SPH scenarios] (#simulate) \
 
 # Sequence Alignment #
 <a name="seq_alignment"/>
@@ -177,6 +177,7 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 
 # Simulating sequences that manifest BPH and SPH scenarios #
 <a name="simulate"/>
+
 ## Creating mixtures of haploid sequences ##
 
 
