@@ -2,7 +2,7 @@
 [Sequence Alignment](#seq_alignment) \
 [Create a reference panel](#ref_panel) \
 [Build a table of observed bases at SNP positions](#obs_tab) \
-[Build a table of LLRs at LD blocks along a chromosome](#aneuploidy_test) \
+[Build a table of LLRs at genomic windows along a chromosome](#aneuploidy_test) \
 [Simulating sequences that manifest BPH and SPH scenarios](#simulate)
 
 # Sequence Alignment #
@@ -152,10 +152,10 @@ where the first argument is the filename of the BAM file, containing reads mappe
 
 * In order to use the script, the Python module Pysam must be present. Pysam is a lightweight wrapper of the htslib C-API, allowing our script to read SAM/BAM files. For more information check [ pysam-developers / pysam ](https://github.com/pysam-developers/pysam) and also [pysam: htslib interface for python](https://pysam.readthedocs.io/en/latest/index.html).
 
-# Build a table of LLRs at LD blocks along a chromosome #
+# Build a table of LLRs at genomic windows along a chromosome #
 <a name="aneuploidy_test"/>
 
-The script ANEUPLOIDY_TEST.py builds a dictionary that lists linkage disequilibrium (LD) blocks that contain at least two meaningful reads and gives the associated log-likelihood BPH/SPH ratio (LLR); BPH (Both Parental Homologs) correspond to the presence of three unmatched haplotypes, while SPH (Single Parental Homolog). In addition, the dictionary is analyzed and summary statistics are reported. The summary includes the mean LLR, the standard error, number of informative LD blocks and fraction of LD blocks with a negative LLR.
+The script ANEUPLOIDY_TEST.py builds a dictionary that lists linkage disequilibrium (LD) blocks that contain at least two meaningful reads and gives the associated log-likelihood BPH/SPH ratio (LLR); BPH (Both Parental Homologs) correspond to the presence of three unmatched haplotypes, while SPH (Single Parental Homolog). In addition, the dictionary is analyzed and summary statistics are reported. The summary includes the mean LLR, the standard error, number of informative genomic windows and fraction of genomic windows with a negative LLR.
 
 We run the script with the following arguments and flags:
 
@@ -165,15 +165,13 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 
 `--block-size <INT>` _Specifies the size of the genomic window. The default value is 100 kbp. When given a zero-size genomic window, it adjusts the size of the window according to the local depth coverage._
 
-`--adaptive` _Adjusts the size of the LD block according to the local depth coverage._
-
 `--offset <INT>` _Shifts all the genomic windows by the requested base pairs. The default value is 0._
 
 `--min-reads <INT>` _Takes into account only genomic windows with at least INT reads, admitting non-zero score. The default value is 3._
 
 `--max-reads <INT>` _Selects up to INT reads from each genomic windows. The default value is 16._
 
-`--min-HF <INT>` _Only haplotypes with a frequnecy between FLOAT and 1-FLOAT add to the score of a read. The default value is 0.05._
+`--min-HF <INT>` _Only haplotypes with a frequency between FLOAT and 1-FLOAT add to the score of a read. The default value is 0.05._
 
 `--min-score <INT>` _Consider only reads that reach the minimal score. The default value is 2._
 
