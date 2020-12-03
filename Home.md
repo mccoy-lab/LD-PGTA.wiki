@@ -163,15 +163,19 @@ We run the script with the following arguments and flags:
 
 where the first argument is the filename of a pickle file created by MAKE_OBS_TAB, containing base observations at known SNP positions. The second argument is the filename of the IMPUTE2 legend file, which lists the SNPs in our reference panel. The third required argument is the filename of the IMPUTE2 haplotype file, which lists the haplotypes in our reference panel. In addition, the following flags are supported:
 
-`--block-size <INT>` _Specifies the typical size of the LD block. The default value is 10^5._
+`--block-size <INT>` _Specifies the size of the genomic window. The default value is 100 kbp. When given a zero-size genomic window, it adjusts the size of the window according to the local depth coverage._
 
 `--adaptive` _Adjusts the size of the LD block according to the local depth coverage._
 
-`--offset <INT>` _Shifts all the LD blocks by the requested base pairs. The default value is 0._
+`--offset <INT>` _Shifts all the genomic windows by the requested base pairs. The default value is 0._
 
-`--min-reads <INT>` _Takes into account only LD blocks with at least INT reads, admitting non-zero rank. The default value is 2._
+`--min-reads <INT>` _Takes into account only genomic windows with at least INT reads, admitting non-zero score. The default value is 3._
 
-`--max-reads <INT>` _Selects up to INT reads from each LD blocks. The reads in each block are selected in a descending order according to their rank. The default value is 16._
+`--max-reads <INT>` _Selects up to INT reads from each genomic windows. The default value is 16._
+
+`--min-HF <INT>` _Only haplotypes with a frequnecy between FLOAT and 1-FLOAT add to the score of a read. The default value is 0.05._
+
+`--min-score <INT>` _Consider only reads that reach the minimal score. The default value is 2._
 
 `--output-filename <FILENAME>` _The output filename. The default is the input filename with the extension ".obs.p" replaced by ".LLR.p"._
 
