@@ -204,7 +204,7 @@ We run the script with the following arguments and flags:
 
 where the three first arguments are the filenames of observation tables created by MAKE_OBS_TAB for each haploid sequence. In addition, some of the following optional flags were used:
 
-`--depth <FLOAT>` _The average coverage for the whole chromosome.  Default value 0.1_
+`--depth <FLOAT>` _The average coverage for the whole chromosome.  Default value 0.01_
 
 `--read-length <INT>` _The number of base pairs (bp) sequenced from a DNA fragment. Default value 150._
 
