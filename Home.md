@@ -125,8 +125,6 @@ The arguments that were used:
 Then, we convert from BCF to hap/legend/sample format used by IMPUTE2 and SHAPEIT:
 
 `bcftools convert chr21_EUR_panel.bcf --haplegendsample chr21_EUR_panel`\
-`gunzip chr21_EUR_panel.legend.gz`\
-`gunzip chr21_EUR_panel.hap.gz`\
 `rm chr21_EUR_panel.bcf`
 
 where `--haplegendsample prefix` _converts from BCF to hap/legend/sample format used by IMPUTE2. The columns of the .legend file are ID,POS,REF,ALT. Moreover, in order to prevent strand swaps, the program uses IDs of the form "CHROM:POS_REF_ALT". The columns of the .sample file are population, group and sex._
