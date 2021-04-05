@@ -3,7 +3,8 @@
 [Create a reference panel](#ref_panel) \
 [Build a table of observed bases at SNP positions](#obs_tab) \
 [Build a table of LLRs at genomic windows along a chromosome](#aneuploidy_test) \
-[Simulating sequences that manifest BPH and SPH scenarios](#simulate)
+[Simulating sequences that manifest BPH and SPH scenarios](#simulate) \
+[IMPUTE2 file format for haplotype reference panels](#IMPUTE2)
 
 # Sequence Alignment #
 <a name="seq_alignment"/>
@@ -129,6 +130,9 @@ Then, we convert from BCF to hap/legend/sample format used by IMPUTE2 and SHAPEI
 
 where `--haplegendsample prefix` _converts from BCF to hap/legend/sample format used by IMPUTE2. The columns of the .legend file are ID,POS,REF,ALT. Moreover, in order to prevent strand swaps, the program uses IDs of the form "CHROM:POS_REF_ALT". The columns of the .sample file are population, group and sex._
 
+
+One caveat, the columns of sample file for population, group and sex expected to be edited by the user. LD-PGTA uses the values in group column to differentiate between samples that are associated to distinct superpopulations and thus filling this information is required.
+
 # Build a table of observed bases at SNP positions #
 <a name="obs_tab"/>
 
@@ -230,3 +234,72 @@ We run the script with the following arguments and flags:
 `python IMPUTE2OBS.py chr21_EUR_panel.legend chr21_EUR_panel.hap chr21_EUR_panel.samples chr21 HG00097`
 
 where the first argument is the filename of a legend file, describing the SNPs. The second argument is the filename of the IMPUTE2 haplotypes file, which contains a table of haplotypes. The thirds argument is the filename of the IMPUTE2 samples file, which lists the individuals. The forth and fifth arguments are the chromosome ID and sample ID, respectively. 
+
+
+# IMPUTE2 file format for haplotype reference panels #
+<a name="IMPUTE2"/>
+
+Adopted from the documentation of SHAPEIT, https://mathgen.stats.ox.ac.uk/genetics_software/shapeit/shapeit.html#haplegsample
+
+This is a default haplotype text file format used by IMPUTE2 to encode the haplotypes of the 1,000 Genomes Project. To describe it briefly, consider 4 unrelated individuals (Two white American CEU1 & CEU2, an English GBR1 & a Nigerian YRI1) for which haplotypes are available at 3 SNPs. The SNPs are located at positions 123, 456 and 789 and are donoted by SNP123, SNP456 & SNP789, respectively:
+
+|  Individuals  |  Haplotypes  |  SNP123 |  SNP456  |  SNP789  |
+| :---: | :---: | :---: | :---: | :---: |
+|  CEU1  |  hap1  |  A  |  T  |  A  |
+|  CEU1  |  hap2  |  A  |  C  |  T  |
+|  CEU2  |  hap1  |  G  |  C  |  T  |
+|  CEU2  |  hap2  |  A  |  T  |  A  |
+|  GBR1  |  hap1  |  A  |  T  |  T  |
+|  GBR1  |  hap2  |  A  |  C  |  T  |
+|  YRI1  |  hap1  |  G  |  T  |  T  |
+|  YRI1  |  hap2  |  G  |  C  |  T  |
+
+## SAMPLE file ##
+
+The SAMPLE file describes the individuals. The minimal SAMPLE file corresponding to the example dataset is:
+
+| sample | population | group | sex |
+| :---: | :---: | :---: | :---: |
+| CEU1 | CEU | EUR | 1 |   
+| CEU2 | CEU | EUR | 2 |   
+| GBR1 | GBR | EUR | 2 |   
+| YRI1 | YRI | AFR | 2 |
+
+It is SPACE delimited. The first line is a header line that describe the content of the file. Then, each line corresponds to a single individual. The first four columns are:
+
+  - Individual ID
+  - Population  
+  - Superpopulation
+  - Sex (1 for male, 2 for female)
+
+LD-PGTA requires at least 4 columns in the SAMPLE file. Additional columns can be added but SHAPEIT will ignore them. This file should have N+1 lines and at least 4 columns where N is the number of individuals in the reference panel. Each individual must have unique IDs containing only alphanumeric characters. Each individual can have 2 associated group IDs for subsetting purpose.
+
+## LEGEND file ##
+
+The LEGEND file describes the SNPs. The minimal LEGEND file corresponding to the example dataset is:
+
+|  id  |  position  |  ref  |  alt  |
+| :---: | :---: | :---: | :---: |
+|  SNP1  |  123  |  A  |  G  |
+|  SNP2  |  456  |  T  |  C  |
+|  SNP3  |  789  |  A  |  T  |
+
+This file is SPACE delimited. The first line is a header line that describe the content of the file. Each line corresponds to a single SNP. The first four columns are:
+
+  - SNP ID [string]
+  - SNP Position [integer]
+  - Reference allele [string]
+  - Alternative allele [string]
+
+LD-PGTA requires 4 columns in the LEGEND file. This file should have L+1 lines and at least 4 columns where L is the number of SNPs in the reference panel.
+
+## HAP file ##
+
+The HAP file contains the haplotypes. The HAP file corresponding to the example dataset is:
+| | | | | | | | |
+|---|---|---|---|---|---|---|---|
+|  0  |  0  |  1  |  0  |  0  |  0  |  1  |  1  |
+|  0  |  1  |  1  |  0  |  0  |  1  |  0  |  1  |
+|  0  |  1  |  1  |  0  |  1  |  1  |  1  |  1  |
+
+This file is SPACE delimited. Each line corresponds to a single SNP. Each successive column pair (0, 1), (2, 3), (4, 5) and (6, 7) corresponds to the alleles carried at the 4 SNPs by each haplotype of a single individual. For example a pair "1 0" means that the first haplotype carries the alternative allele while the second carries the reference allele as specified in the LEGEND file. The haplotypes are given in the same order than in the SAMPLE file. This file should have L lines and 2N columns, where L and N are the numbers of SNPs and individuals respectively.
