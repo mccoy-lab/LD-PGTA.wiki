@@ -9,68 +9,69 @@
 # Sequence alignment #
 <a name="seq_alignment"/>
 
-## Convert the sequence SRR6676163 from SRA to FASTQ. ##
+## Convert the sequence SRR6676163 from SRA to FASTQ ##
+To demonstrate the use of LD-PGTA, we can obtain a trisomic sample from SRA.
 
 `wget 'https://sra-downloadb.be-md.ncbi.nlm.nih.gov/sos1/sra-pub-run-2/SRR6676163/SRR6676163.1'`\
 `mv SRR6676163.1 SRR6676163.sra`\
 `fastq-dump ./SRR6676163.sra --gzip `
 
-## Prepare a Reference Genome ##
-We create a reference genome file based on GRCh38/hg38 (UCSC release, Dec. 2013). In order to accelerate the alignment, we do not include unplaced sequences, centromeric sequences and alternates:
+## Prepare a reference genome for alignment ##
+We next prepare a reference genome file (here GRCh38/hg38; UCSC release, Dec. 2013). In order to accelerate the alignment, we do not include unplaced sequences, centromeric sequences and alternates:
 
 `wget 'ftp://hgdownload.cse.ucsc.edu/goldenPath/hg38/chromosomes/chr?.fa.gz'`\
 `wget 'ftp://hgdownload.cse.ucsc.edu/goldenPath/hg38/chromosomes/chr??.fa.gz'`\
 `gunzip *.fa.gz`\
-`cat *.fa > hg19.fa`\
+`cat *.fa > hg38.fa`\
 `rm chr*.fa`
 
-The complete GRCh38/hg38 (UCSC release, Dec. 2013) reference genome, which includes unplaced sequences, centromeric sequences and alternates, can be downloaded by:
+The complete GRCh38/hg38 (UCSC release, Dec. 2013) reference genome, which includes unplaced sequences, centromeric sequences and alternates, can be downloaded :
 
 `wget 'http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz'`\
 `gunzip hg38.fa.gz`
 
 ## Creating the fasta index file ##
 
-We use the faidx command in Samtools to prepare the FASTA index file. This index file gives byte offsets in the FASTA file for each contig. Thus, it allows us to compute exactly where to find a particular reference base at specific genomic coordinates in the FASTA file.
+We use the `faidx` command from `samtools` to prepare the FASTA index file. This index file provides byte offsets in the FASTA file for each contig. Thus, it allows us to compute exactly where to find a particular reference base at specific genomic coordinates in the FASTA file.
 
-`samtools faidx ref.fasta`
+`samtools faidx hg38.fa`
 
-## Create Reference Index ##
-For sequences made out of fragments shorter than 70bp we use the software bwa. The reference index is created from the genome reference by executing:
+## Prepare the reference index for BWA ##
+For reads shorter than 70 bp we use the software `bwa`. The reference index is created from the reference genome FASTA by executing:
 
-`bwa index -p hg19bwaidx -a bwtsw hg19.fa`
+`bwa index -p hg38bwaidx -a bwtsw hg38.fa`
 
 See [the article](https://dx.doi.org/10.1093%2Fbioinformatics%2Fbtp324) and the [documentation of the software for more details](https://github.com/lh3/bwa).
 
-For sequences made out of fragments larger than 70bp we use the software minimap2. The reference index is created from the genome reference by executing: 
+For reads larger than 70 bp we use the software `minimap2`. The reference index is created from the reference genome FASTA by executing:
 
 `minimap2 -x sr -d hg38.sr.mmi hg38.fa`
 
 See [the article](https://doi.org/10.1093/bioinformatics/bty191) and the [documentation of the software for more details](https://github.com/lh3/minimap2/).
 
-## Align to Reference Genome ##
-In order to align short fragments (<70bp) using bwa, we execute it with the following arguments:
+## Align to reference genome ##
+In order to align short reads (<70bp) using bwa, we execute it with the following arguments:
 
-`bwa aln -t 6 hg19bwaidx  SRR6676163.fastq.gz > SRR6676163.bwa`\
-`bwa samse hg19bwaidx SRR6676163.bwa SRR6676163.fastq.gz > SRR6676163.sam`,
+`bwa aln -t 6 hg38bwaidx  SRR6676163.fastq.gz > SRR6676163.bwa`\
+`bwa samse hg38bwaidx SRR6676163.bwa SRR6676163.fastq.gz > SRR6676163.sam`,
 
-where the option `-t 6' allows multi-threading with 6 threads.
+where the option `-t 6` allows multi-threading with 6 threads.
 
-In order to map to the reference genome fragments that their length range from 0.07kbp to 1kbp, we use minimap2  with the following arguments:
+In order to map reads ranging from 0.07 kbp to 1 kbp, we use `minimap2` with the following arguments:
 
 `minimap2 -t6 -ax sr ../genome_ref_$2/minimap2/hg38.sr.mmi SRR6676163.fastq.gz > SRR6676163.sam`,
 
-where the option `-t6' allows multi-threading with 6 threads.
+where the option `-t6` allows multi-threading with 6 threads.
 
-## Convert from a SAM to a BAM format ##
+## Convert from SAM to BAM format ##
 
-SAM is a text file, while BAM is essentially GZIP compressed binary forms of the text SAM file. Thus, converting from SAM to BAM format will reduce the data size and improve performance. In addition, a lot of applications (like browser viewing) require the reads in the BAM file to be coordinate-based sorted, .i.e, the reads are ordered from “left” to “right” across the reference genome just as you’d read across a line in a book. 
+Conversion from SAM to BAM format reduces data size and improves performance. In addition, many applications (such as genome browsers) require the reads in the BAM file to be coordinate-based sorted, i.e., the reads are ordered from “left” to “right” across the reference genome just as you would read across a line in a book. 
 
 `samtools view -bS -F 4 SRR6676163.sam | samtools sort -@ 6 -o SRR6676163.sorted.bam -`
 
-The option `-F 4` filters out unmapped reads , while `-@ 6` allows samtools to use up to 6 threads.
+The option `-F 4` filters out unmapped reads, while `-@ 6` allows `samtools` to use up to 6 threads.
 
-Next, we create an index from the BAM file with the samtools index subcommand:
+Next, we create an index from the BAM file with the `samtools index` subcommand:
 
 `samtools index SRR6676163.sorted.bam SRR6676163.sorted.bai`
 
