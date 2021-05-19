@@ -1,12 +1,12 @@
 ##### Table of Contents  
-[Sequence Alignment](#seq_alignment) \
-[Create a reference panel](#ref_panel) \
-[Build a table of observed bases at SNP positions](#obs_tab) \
-[Build a table of LLRs at genomic windows along a chromosome](#aneuploidy_test) \
-[Simulating sequences that manifest BPH and SPH scenarios](#simulate) \
-[IMPUTE2 file format for haplotype reference panels](#IMPUTE2)
+[Sequence alignment](#seq_alignment) \
+[Construction of the reference panel](#ref_panel) \
+[Tabulation of allele observations at known SNPs](#obs_tab) \
+[Model comparison with log likelihood ratios](#aneuploidy_test) \
+[Simulating various forms of trisomy](#simulate) \
+[Description of the IMPUTE2 format for reference panels](#IMPUTE2)
 
-# Sequence Alignment #
+# Sequence alignment #
 <a name="seq_alignment"/>
 
 ## Convert the sequence SRR6676163 from SRA to FASTQ. ##
@@ -76,7 +76,7 @@ Next, we create an index from the BAM file with the samtools index subcommand:
 
 Source: http://bioinformatics-core-shared-training.github.io/cruk-bioinf-sschool/Day1/Sequence%20Alignment_July2015_ShamithSamarajiwa.pdf and http://genomeintelligence.org/?p=1486
 
-# Create a reference panel #
+# Construction of the reference panel #
 <a name="ref_panel"/>
 
 ## Download VCF files from the 1000 Genome Project Phase 3 ##
@@ -133,7 +133,7 @@ where `--haplegendsample prefix` _converts from BCF to hap/legend/sample format 
 
 One caveat, the columns of sample file for population, group and sex expected to be edited by the user. LD-PGTA uses the values in group column to differentiate between samples that are associated to distinct superpopulations and thus filling this information is required.
 
-# Build a table of observed bases at SNP positions #
+# Tabulation of allele observations at known SNPs #
 <a name="obs_tab"/>
 
 The script MAKE_OBS_TAB.py gets a BAM file, which is aligned and sorted, as well as an IMPUTE2 legend file.
@@ -160,7 +160,7 @@ where the first argument is the filename of the BAM file, containing reads mappe
 
 * In order to use the script, the Python module Pysam (v0.15.4) must be present. Pysam is a lightweight wrapper of the htslib C-API, allowing our script to read SAM/BAM files. For more information check [ pysam-developers / pysam ](https://github.com/pysam-developers/pysam) and also [pysam: htslib interface for python](https://pysam.readthedocs.io/en/latest/index.html).
 
-# Build a table of LLRs at genomic windows along a chromosome #
+# Model comparison with log likelihood ratios #
 <a name="aneuploidy_test"/>
 
 The script ANEUPLOIDY_TEST.py builds a dictionary that lists linkage disequilibrium (LD) blocks that contain at least two meaningful reads and gives the associated log-likelihood BPH/SPH ratio (LLR); BPH (Both Parental Homologs) correspond to the presence of three unmatched haplotypes, while SPH (Single Parental Homolog). In addition, the dictionary is analyzed and summary statistics are reported. The summary includes the mean LLR, the standard error, number of informative genomic windows and fraction of genomic windows with a negative LLR.
@@ -187,7 +187,7 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 
 * The presence of the Python module gmpy2 would accelerate performance. gmpy2 is an implementation of a standard GMP (GNU Multiple Precision Arithmetic Library) and supports arbitrary precision integers. For more information check [ gmpy2 ](https://pypi.org/project/gmpy2/) and also [gmpy2’s documentation](https://gmpy2.readthedocs.io/).
 
-# Simulating sequences that manifest BPH and SPH scenarios #
+# Simulating various forms of trisomy #
 <a name="simulate"/>
 
 ## Creating mixtures of haploid sequences ##
@@ -236,7 +236,7 @@ We run the script with the following arguments and flags:
 where the first argument is the filename of a legend file, describing the SNPs. The second argument is the filename of the IMPUTE2 haplotypes file, which contains a table of haplotypes. The thirds argument is the filename of the IMPUTE2 samples file, which lists the individuals. The forth and fifth arguments are the chromosome ID and sample ID, respectively. 
 
 
-# IMPUTE2 file format for haplotype reference panels #
+# Description of the IMPUTE2 format for reference panels #
 <a name="IMPUTE2"/>
 
 Adopted from the documentation of SHAPEIT, https://mathgen.stats.ox.ac.uk/genetics_software/shapeit/shapeit.html#haplegsample
