@@ -36,18 +36,18 @@ The complete GRCh38/hg38 (UCSC release, Dec. 2013) reference genome, which inclu
 
 ## Creating the fasta index file ##
 
-We use the `faidx` command from `samtools` to prepare the FASTA index file. This index file provides byte offsets in the FASTA file for each contig. Thus, it allows us to compute exactly where to find a particular reference base at specific genomic coordinates in the FASTA file.
+We use the faidx command from samtools to prepare the FASTA index file. This index file provides byte offsets in the FASTA file for each contig. Thus, it allows us to compute exactly where to find a particular reference base at specific genomic coordinates in the FASTA file.
 
 `samtools faidx hg38.fa`
 
 ## Prepare the reference index for BWA ##
-For reads shorter than 70 bp we use the software `bwa`. The reference index is created from the reference genome FASTA by executing:
+For reads shorter than 70 bp we use the software BWA. The reference index is created from the reference genome FASTA by executing:
 
 `bwa index -p hg38bwaidx -a bwtsw hg38.fa`
 
 See [the article](https://dx.doi.org/10.1093%2Fbioinformatics%2Fbtp324) and the [documentation of the software for more details](https://github.com/lh3/bwa).
 
-For reads larger than 70 bp we use the software `minimap2`. The reference index is created from the reference genome FASTA by executing:
+For reads larger than 70 bp we use the software minimap2. The reference index is created from the reference genome FASTA by executing:
 
 `minimap2 -x sr -d hg38.sr.mmi hg38.fa`
 
@@ -61,7 +61,7 @@ In order to align short reads (<70bp) using bwa, we execute it with the followin
 
 where the option `-t 6` allows multi-threading with 6 threads.
 
-In order to map reads ranging from 0.07 kbp to 1 kbp, we use `minimap2` with the following arguments:
+In order to map reads ranging from 0.07 kbp to 1 kbp, we use minimap2 with the following arguments:
 
 `minimap2 -t6 -ax sr ../genome_ref_$2/minimap2/hg38.sr.mmi SRR6676163.fastq.gz > SRR6676163.sam`,
 
@@ -75,7 +75,7 @@ Conversion from SAM to BAM format reduces data size and improves performance. In
 
 The option `-F 4` filters out unmapped reads, while `-@ 6` allows `samtools` to use up to 6 threads.
 
-Next, we create an index from the BAM file with the `samtools index` subcommand:
+Next, we create an index from the BAM file with the samtools index subcommand:
 
 `samtools index SRR6676163.sorted.bam SRR6676163.sorted.bai`
 
@@ -101,7 +101,7 @@ Reference: [Variant calling on the GRCh38 assembly with the data from phase thre
 Create a file containing a list of individuals to include in subsequent analysis. Each individual ID (as defined in the VCF header line) should be included on a separate line. In order to generate such a list for the 1000 genome project phase 1\3 visit https://www.internationalgenome.org/data-portal/sample.
 
 ## Generate a reference panel ##
-Here we create a reference panel using `bcftools`.  First, the reference panel VCF is converted to BCF format:
+Here we create a reference panel using bcftools.  First, the reference panel VCF is converted to BCF format:
 
 `bcftools view \`\
 `ALL.chr21.shapeit2_integrated_snvindels_v2a_27022019.GRCh38.phased.vcf.gz \`\
