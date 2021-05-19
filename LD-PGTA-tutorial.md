@@ -1,8 +1,12 @@
-##### Table of Contents  
+## Table of Contents  
+
+#### Tutorial
 [Sequence alignment](#seq_alignment) \
 [Construction of the reference panel](#ref_panel) \
 [Tabulation of allele observations at known SNPs](#obs_tab) \
 [Model comparison with log likelihood ratios](#aneuploidy_test) \
+
+#### Additional documentation
 [Simulating various forms of trisomy](#simulate) \
 [Description of the IMPUTE2 format for reference panels](#IMPUTE2)
 
@@ -79,6 +83,7 @@ Source: http://bioinformatics-core-shared-training.github.io/cruk-bioinf-sschool
 
 # Construction of the reference panel #
 <a name="ref_panel"/>
+As described in our manuscript, LD-PGTA overcomes the sparse nature of low-coverage data by using information about allele frequencies and haplotype structure as measured in a population reference panel. Here we demonstrate the construction of such a reference panel using data from the 1000 Genomes Project.
 
 ## Download VCF files from the 1000 Genome Project Phase 3 ##
 
@@ -93,10 +98,10 @@ This call set is also available from:
 Reference: [Variant calling on the GRCh38 assembly with the data from phase three of the 1000 Genomes Project](https://wellcomeopenresearch.org/articles/4-50/v2)
 
 ## Generate list of individuals to include in the creation of the reference panel ##
-Create a file containing a list of individuals to include in subsequent analysis. Each individual ID (as defined in the VCF headerline) should be included on a separate line. In order to generate such a list for the 1000 genome project phase 1\3 visit https://www.internationalgenome.org/data-portal/sample. 
+Create a file containing a list of individuals to include in subsequent analysis. Each individual ID (as defined in the VCF header line) should be included on a separate line. In order to generate such a list for the 1000 genome project phase 1\3 visit https://www.internationalgenome.org/data-portal/sample.
 
 ## Generate a reference panel ##
-Here we create a reference panel using BCFtools.  First, the reference panel is stored in a BCF format:
+Here we create a reference panel using `bcftools`.  First, the reference panel VCF is converted to BCF format:
 
 `bcftools view \`\
 `ALL.chr21.shapeit2_integrated_snvindels_v2a_27022019.GRCh38.phased.vcf.gz \`\
@@ -118,9 +123,9 @@ The arguments that were used:
 
 `--min-alleles 2 --max-alleles 2` _Select only biallelic SNPs, by selecting sites with (at least and at most) two alleles listed in REF and ALT columns._
 
-`--min-ac 1:minor` _Select only SNPs with a minor allele count that reach the threshold._
+`--min-ac 1:minor` _Select only SNPs with a minor allele count that reaches a defined threshold._
 
-`--phased --exclude 'AN!=2*N_SAMPLES'` _An IMPUTE reference-panel format requires phased data and bi-allelic sites. In order to make sure that no data is missing, sites that total number of alleles across all samples is not equal to twice the number of samples are excluded._
+`--phased --exclude 'AN!=2*N_SAMPLES'` _An IMPUTE reference-panel format requires phased data and bi-allelic sites. In order to make sure that no data is missing, sites where the total number of alleles across all samples is not equal to twice the number of samples are excluded._
 
 `--output-file chr21_EUR_panel.bcf --output-type u` _Here we specify the output file name and format. We choose an uncompressed BCF in order to speed up performance by removing unnecessary compression/decompression and BCF → IMPUTE2 conversion._
 
@@ -131,14 +136,13 @@ Then, we convert from BCF to hap/legend/sample format used by IMPUTE2 and SHAPEI
 
 where `--haplegendsample prefix` _converts from BCF to hap/legend/sample format used by IMPUTE2. The columns of the .legend file are ID,POS,REF,ALT. Moreover, in order to prevent strand swaps, the program uses IDs of the form "CHROM:POS_REF_ALT". The columns of the .sample file are population, group and sex._
 
-
-One caveat, the columns of sample file for population, group and sex expected to be edited by the user. LD-PGTA uses the values in group column to differentiate between samples that are associated to distinct superpopulations and thus filling this information is required.
+**One important note**: the columns of sample file for population, group, and sex expected to be filled by the user. LD-PGTA uses the values in the group column to differentiate between samples that are associated to distinct super-populations, and thus providing this information is required.
 
 # Tabulation of allele observations at known SNPs #
 <a name="obs_tab"/>
 
-The script MAKE_OBS_TAB.py gets a BAM file, which is aligned and sorted, as well as an IMPUTE2 legend file.
-Then, it builds a nested list that contains observed alleles at SNPs positions together with their chromosome position and line number in the legend file. The nested list is stored in a pickle format.
+The script `MAKE_OBS_TAB.py` uses a BAM file, which is aligned and sorted, as well as an IMPUTE2 legend file.
+It then builds a nested list that contains observed alleles at SNPs positions together with their chromosome position and line number in the legend file. The nested list is stored in a pickle format.
 
 We run the script with the following arguments and flags:
 
@@ -148,7 +152,7 @@ where the first argument is the filename of the BAM file, containing reads mappe
 
 `--fasta_filename <FILENAME>` _The faidx-indexed reference file in the FASTA format. Supplying a reference file will reduce false SNPs caused by misalignments using the Base Alignment Quality (BAQ) method described in the paper “Improving SNP discovery by base alignment quality”, Heng Li, Bioinformatics, Volume 27, Issue 8._
 
-`--handle-multiple-observations <all/first/random/skip>` _We expect to observe at most a single base per SNP. When encountering an exception the default behavior is to skip the SNP. However, a few alternative options to handle multiple observations are available: (a) take the first observed base, (b) pick randomly an observed base and (c) keep all the observed bases._
+`--handle-multiple-observations <all/first/random/skip>` _We expect to observe at most a single base per SNP. When encountering an exception, the default behavior is to skip the SNP. However, a few alternative options to handle multiple observations are available: (a) take the first observed base, (b) randomly pick an observed base and (c) keep all the observed bases._
 
 `--min-bq  <INT>` _Minimum base quaility for observations. Default value is 30._
 
@@ -159,14 +163,14 @@ where the first argument is the filename of the BAM file, containing reads mappe
 `--output-filename <FILENAME>` _Output filename. The default filename is the same as the BAM filename, but with an extension of .chr_id.obs.p ._
     
 
-* In order to use the script, the Python module Pysam (v0.15.4) must be present. Pysam is a lightweight wrapper of the htslib C-API, allowing our script to read SAM/BAM files. For more information check [ pysam-developers / pysam ](https://github.com/pysam-developers/pysam) and also [pysam: htslib interface for python](https://pysam.readthedocs.io/en/latest/index.html).
+* In order to use the script, the Python module Pysam (v0.15.4) must be installed. Pysam is a lightweight wrapper of the htslib C-API, allowing our script to read SAM/BAM files. For more information check [ pysam-developers / pysam ](https://github.com/pysam-developers/pysam) and also [pysam: htslib interface for python](https://pysam.readthedocs.io/en/latest/index.html).
 
 # Model comparison with log likelihood ratios #
 <a name="aneuploidy_test"/>
 
-The script ANEUPLOIDY_TEST.py builds a dictionary that lists linkage disequilibrium (LD) blocks that contain at least two meaningful reads and gives the associated log-likelihood BPH/SPH ratio (LLR); BPH (Both Parental Homologs) correspond to the presence of three unmatched haplotypes, while SPH (Single Parental Homolog). In addition, the dictionary is analyzed and summary statistics are reported. The summary includes the mean LLR, the standard error, number of informative genomic windows and fraction of genomic windows with a negative LLR.
+The script `ANEUPLOIDY_TEST.py` builds a dictionary that lists linkage disequilibrium (LD) blocks that contain at least two meaningful reads and gives the associated log-likelihood BPH/SPH ratio (LLR). BPH (Both Parental Homologs) describes to the presence of three unmatched haplotypes, while SPH (Single Parental Homolog) describes the presence of two identical haplotypes, with an additional unmatched haplotype. Finally, the script analyzes the dictionary and reports summary statistics, including the mean LLR, the standard error, the number of informative genomic windows and the fraction of genomic windows with a negative LLR.
 
-We run the script with the following arguments and flags:
+As demonstration, we run the script with the following arguments and flags:
 
 `python3 ANEUPLOIDY_TEST.py SRR6676163.obs.p EUR_panel.chr21.legend EUR_panel.chr21.hap ----block-size 50000 --min-reads 2 --max-reads 18`,
 
@@ -186,21 +190,23 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 
 `--output-filename <FILENAME>` _The output filename. The default is the input filename with the extension ".obs.p" replaced by ".LLR.p"._
 
-* The presence of the Python module gmpy2 would accelerate performance. gmpy2 is an implementation of a standard GMP (GNU Multiple Precision Arithmetic Library) and supports arbitrary precision integers. For more information check [ gmpy2 ](https://pypi.org/project/gmpy2/) and also [gmpy2’s documentation](https://gmpy2.readthedocs.io/).
+* The presence of the Python module gmpy2 accelerates performance of this script. gmpy2 is an implementation of a standard GMP (GNU Multiple Precision Arithmetic Library) and supports arbitrary precision integers. For more information check [ gmpy2 ](https://pypi.org/project/gmpy2/) and also [gmpy2’s documentation](https://gmpy2.readthedocs.io/).
 
 # Simulating various forms of trisomy #
 <a name="simulate"/>
 
+To further demonstrate and evaluate LD-PGTA and other methods, it can be useful to simulate trisomies (as well as other ploidy configurations) with various haplotype patterns. This can be accomplished by drawing haplotypes from a reference panel such as the 1000 Genomes Project, and mixing them in defined proportions.
+
 ## Creating mixtures of haploid sequences ##
 
-The script MIX_HAPLOIDS.py simulates observed bases at known SNP positions from an aneuploid cell, based on mixtures of haploid sequences. The simulation supports various aneuploidy landscapes:
-1. Monosomy - a single copy of a chromosome pair.
+The script MIX_HAPLOIDS.py simulates observed bases at known SNP positions from an aneuploid cell, based on mixtures of haploid sequences. The simulation supports various aneuploidy configurations:
+1. Monosomy - a single copy of a chromosome.
 2. Disomy - two unmatched haplotypes.
-3. SPH (`single parental homolog') - trisomy with two matched haplotypes.
-4. BPH (`both parental homologs') - trisomy with three unmatched haplotypes.
-5. Meiotic trisomy - trisomy with recombination, charecterized by a transition between SPH to BPH.
+3. SPH (`single parental homolog') - trisomy with two identical haplotypes and one unique haplotype.
+4. BPH (`both parental homologs') - trisomy with three distinct haplotypes.
+5. Realistic meiotic-origin trisomy with recombination, characterized by a transitions between SPH to BPH tracts.
 
-We run the script with the following arguments and flags:
+We demonstrate the script with the following arguments and flags:
 
 `python3 MIX_HAPLOIDS.py HAPLOID1.obs.p HAPLOID2.obs.p HAPLOID3.obs.p --depth 0.01 --read-length 36 --scenarios monosomy,SPH,disomy,BPH`,
 
@@ -224,11 +230,11 @@ We run the script with the following arguments and flags:
 
 `python VCF2OBS.py ALL.chr21.shapeit2_integrated_snvindels_v2a_27022019.GRCh38.phased.vcf.gz chr21_EUR_panel.legend chr21 HG00097`
 
-where the first argument is the filename of a VCF file, containning phased genotypes. The second required argument is the filename of the IMPUTE2 legend file, which lists the SNPs positions. The thirds and forth arguemnts are the chromosome ID and sample ID, respectively. 
+where the first argument is the filename of a VCF file, containing phased genotypes. The second required argument is the filename of the IMPUTE2 legend file, which lists the SNPs positions. The third and forth arguments are the chromosome ID and sample ID, respectively. 
 
 ## Create haploid-like observation table using phased genotypes from IMPUTE2 files.
 
-The script IMPUTE2OBS.py simulates two observation tables of a haploid, using phased genotypes from IMPUTE2 files. Each observation table includes SNP positions, alleles from the same haplotype of a certain individual and their corresponding line number within the IMPUTE2 legend file. 
+The script IMPUTE2OBS.py simulates two observation tables of a haploid, using phased genotypes from IMPUTE2 files. Each observation table includes SNP positions, alleles from the same haplotype of a certain individual and their corresponding line number within the IMPUTE2 legend file.
 
 We run the script with the following arguments and flags:
 
