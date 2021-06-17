@@ -4,7 +4,7 @@
 [Sequence alignment](#seq_alignment) \
 [Construction of the reference panel](#ref_panel) \
 [Tabulation of allele observations at known SNPs](#obs_tab) \
-[Model comparison with log likelihood ratios](#aneuploidy_test) \
+[Model comparison with log likelihood ratios](#aneuploidy_test)
 
 #### Additional documentation
 [Simulating various forms of trisomy](#simulate) \
