@@ -291,7 +291,10 @@ This file is SPACE delimited. Each line corresponds to a single SNP. Each succes
 
 # Generating IMPUTE2 reference panels from a VCF file #
 <a name="VCF2IMPUTE"/>
-Here we create an IMPUTE2 reference panel using bcftools.  First, the reference panel VCF is converted to BCF format:
+
+Here we create an IMPUTE2 reference panel using bcftools. First, create a file containing a list of individuals to include in subsequent analysis. Each individual ID (as defined in the VCF header line) should be included on a separate line. In order to generate such a list for the 1000 genome project phase 1\3 visit [https://www.internationalgenome.org/data-portal/sample](https://www.internationalgenome.org/data-portal/sample). 
+
+The next step is to convert the reference panel VCF to BCF format:
 
 `bcftools view \`\
 `ALL.chr21.shapeit2_integrated_snvindels_v2a_27022019.GRCh38.phased.vcf.gz \`\
