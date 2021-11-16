@@ -310,7 +310,7 @@ The next step is to convert the reference panel VCF to BCF format:
 `--exclude-types indels,mnps,ref,bnd,other \`\
 `--min-alleles 2 \`\
 `--max-alleles 2 \`\
-`--min-ac 1 \`\
+`--min-ac 1:minor \`\
 `--phased \`\
 `--exclude 'AN!=2*N_SAMPLES' \`\
 `--output-file chr21_EUR_panel.bcf \`\
