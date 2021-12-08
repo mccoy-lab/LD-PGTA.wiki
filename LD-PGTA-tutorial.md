@@ -4,10 +4,10 @@
 [What is LD-PGTA?](#background)
 
 #### Tutorial
-[Sequence alignment](#seq_alignment) \
-[Construction of the reference panel](#ref_panel) \
-[Tabulation of allele observations at known SNPs](#obs_tab) \
-[Model comparison with log likelihood ratios](#aneuploidy_test)
+[Step 1: Sequence alignment](#seq_alignment) \
+[Step 2: Construction of the reference panel](#ref_panel) \
+[Step 3: Tabulation of allele observations at known SNPs](#obs_tab) \
+[Step 4: Model comparison with log likelihood ratios](#aneuploidy_test)
 
 #### Additional documentation
 [Simulating various forms of trisomy](#simulate) \
