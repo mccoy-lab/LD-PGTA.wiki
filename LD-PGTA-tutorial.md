@@ -116,9 +116,10 @@ where the first argument is the IMPUTE2 SAMPLE file. The second required argumen
 
 In addition, the following flags are supported:
 
-`--output-directory <PATH>` _The directory in which the reference panel would be created._
-
-`--force-module cyvcf2/bcftools/pysam` _By deafult cyvcf2 module would be used. This allows to use pysam or bcftools instead._
+| Optional argument  | Description |
+| --- | --- |
+| `--output-directory <PATH>` | _The directory in which the reference panel would be created._ |
+| `--force-module cyvcf2/bcftools/pysam`| _By deafult cyvcf2 module would be used. This allows to use pysam or bcftools instead._ |
 
 # Tabulation of allele observations at known SNPs #
 <a name="obs_tab"/>
@@ -132,17 +133,14 @@ We run the script with the following arguments and flags:
 
 where the first argument is the filename of the BAM file, containing reads mapped to a reference sequence. The second required argument is the filename of the IMPUTE2 legend file, which lists the SNPs positions. In addition, the following flags are supported:
 
-`--fasta_filename <FILENAME>` _The faidx-indexed reference file in the FASTA format. Supplying a reference file will reduce false SNPs caused by misalignments using the Base Alignment Quality (BAQ) method described in the paper “Improving SNP discovery by base alignment quality”, Heng Li, Bioinformatics, Volume 27, Issue 8._
-
-`--handle-multiple-observations <all/first/random/skip>` _We expect to observe at most a single base per SNP. When encountering an exception, the default behavior is to skip the SNP. However, a few alternative options to handle multiple observations are available: (a) take the first observed base, (b) randomly pick an observed base and (c) keep all the observed bases._
-
-`--min-bq  <INT>` _Minimum base quaility for observations. Default value is 30._
-
-`--min-mq <INT>` _Minimum mapping quaility for observations. Default value 30._
-
-`--max-depth <FLOAT>` _Maximum depth coverage to be considered (inclusive). Default value is 0, effectively removing the depth limit._
-
-`--output-filename <FILENAME>` _Output filename. The default filename is the same as the BAM filename, but with an extension of .chr_id.obs.p ._
+| Optional argument  | Description |
+| --- | --- |
+| `--fasta_filename <FILENAME>` | _The faidx-indexed reference file in the FASTA format. Supplying a reference file will reduce false SNPs caused by misalignments using the Base Alignment Quality (BAQ) method described in the paper “Improving SNP discovery by base alignment quality”, Heng Li, Bioinformatics, Volume 27, Issue 8._ |
+| `--handle-multiple-observations <all/first/random/skip>` | _We expect to observe at most a single base per SNP. When encountering an exception, the default behavior is to skip the SNP. However, a few alternative options to handle multiple observations are available: (a) take the first observed base, (b) randomly pick an observed base and (c) keep all the observed bases._ |
+| `--min-bq  <INT>` | _Minimum base quaility for observations. Default value is 30._ |
+| `--min-mq <INT>` | _Minimum mapping quaility for observations. Default value 30._ |
+| `--max-depth <FLOAT>` | _Maximum depth coverage to be considered (inclusive). Default value is 0, effectively removing the depth limit._ |
+| `--output-filename <FILENAME>` | _Output filename. The default filename is the same as the BAM filename, but with an extension of .chr_id.obs.p ._ |
     
 
 * In order to use the script, the Python module Pysam (v0.15.4) must be installed. Pysam is a lightweight wrapper of the htslib C-API, allowing our script to read SAM/BAM files. For more information check [ pysam-developers / pysam ](https://github.com/pysam-developers/pysam) and also [pysam: htslib interface for python](https://pysam.readthedocs.io/en/latest/index.html).
@@ -158,23 +156,17 @@ As demonstration, we run the script with the following arguments and flags:
 
 where the first argument is the filename of a pickle file created by MAKE_OBS_TAB, containing base observations at known SNP positions. The second argument is the filename of the IMPUTE2 legend file, which lists the SNPs in our reference panel. The third required argument is the filename of the IMPUTE2 haplotype file, which lists the haplotypes in our reference panel. The forth required argument is the filename of the IMPUTE2 samples file, which describes the ancestral group of the individuals. In addition, the following flags are supported:
 
-`--ancestral-makeup <STR> <FLOAT> ...` _Assume a distant admixture with a certain ancestry proportion, e.g, EUR 0.8 EAS 0.1 SAS 0.1._
-
-`--window-size <INT>` _Specifies the size of the genomic window. The default value is 100 kbp. When given a zero-size genomic window, it adjusts the size of the window to include min-reads reads._
-
-`--offset <INT>` _Shifts all the genomic windows by the requested base pairs. The default value is 0._
-
-`--min-reads <INT>` _Takes into account only genomic windows with at least INT reads, admitting non-zero score. The minimal value is 3, while the default is 6._
-
-`--max-reads <INT>` _Selects up to INT reads from each genomic windows in each bootstrap sampling. The minimal value is 2, while the default value is 4._
-
-`--min-HF <INT>` _Only haplotypes with a frequnecy between FLOAT and 1-FLOAT add to the score of a read. The default value is 0.05._
-
-`--min-score <INT>` _Consider only reads that reach the minimal score. The default value is 2._
-
-`--output-filename <FILENAME>` _The output filename. The default is the input filename with the extension ".obs.p" replaced by ".LLR.p"._
-
-`--compress gz/bz2/unc` _Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed._
+| Optional argument  | Description |
+| --- | --- |
+|`--ancestral-makeup <STR> <FLOAT> ...` | _Assume a distant admixture with a certain ancestry proportion, e.g, EUR 0.8 EAS 0.1 SAS 0.1._ |
+| `--window-size <INT>` | _Specifies the size of the genomic window. The default value is 100 kbp. When given a zero-size genomic window, it adjusts the size of the window to include min-reads reads._ |
+| `--offset <INT>` | _Shifts all the genomic windows by the requested base pairs. The default value is 0._
+| `--min-reads <INT>` | _Takes into account only genomic windows with at least INT reads, admitting non-zero score. The minimal value is 3, while the default is 6._ |
+| `--max-reads <INT>` | _Selects up to INT reads from each genomic windows in each bootstrap sampling. The minimal value is 2, while the default value is 4._ |
+| `--min-HF <INT>`  | _Only haplotypes with a frequnecy between FLOAT and 1-FLOAT add to the score of a read. The default value is 0.05._ |
+| `--min-score <INT>` | _Consider only reads that reach the minimal score. The default value is 2._ |
+| `--output-filename <FILENAME>` | _The output filename. The default is the input filename with the extension ".obs.p" replaced by ".LLR.p"._ |
+|`--compress gz/bz2/unc` | _Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed._ |
 
 * The presence of the Python module gmpy2 accelerates performance of this script. gmpy2 is an implementation of a standard GMP (GNU Multiple Precision Arithmetic Library) and supports arbitrary precision integers. For more information check [ gmpy2 ](https://pypi.org/project/gmpy2/) and also [gmpy2’s documentation](https://gmpy2.readthedocs.io/).
 
@@ -198,15 +190,13 @@ We demonstrate the script with the following arguments and flags:
 
 where the three first arguments are the filenames of observation tables created by MAKE_OBS_TAB for each haploid sequence. In addition, some of the following optional flags were used:
 
-`--depth <FLOAT>` _The average coverage for the whole chromosome.  Default value 0.01_
-
-`--read-length <INT>` _The number of base pairs (bp) sequenced from a DNA fragment. Default value 150._
-
-`--recombination-spots <LIST OF FLOATS>` _Relevant only for the BPH scenario. Introduces a transition between SPH and BPH along the chromosome. The location of the recombination spot is determined by a fraction, ranging between 0 to 1. Giving 0 and 1 as arguments means having the SPH and BPH senarios along the entire chromosome, respectively. In addition, giving a list of fractions, e.g. 0.2,0.4,0.6, would create a batch of simulations._
-
-`--scenarios <LIST OF STRINGS>` _The simulation supports four scenarios: monosomy/disomy/SPH/BPH. Giving a list of scenarios, e.g. SPH,BPH would create a batch of simulations._
-
-`--output-filename <FILENAME>` _The output filename. The default filename is a combination of three obs filenames._
+| Optional argument  | Description |
+| --- | --- |
+| `--depth <FLOAT>` | _The average coverage for the whole chromosome.  Default value 0.01_ |
+| `--read-length <INT>` | _The number of base pairs (bp) sequenced from a DNA fragment. Default value 150._ |
+| `--recombination-spots <LIST OF FLOATS>` | _Relevant only for the BPH scenario. Introduces a transition between SPH and BPH along the chromosome. The location of the recombination spot is determined by a fraction, ranging between 0 to 1. Giving 0 and 1 as arguments means having the SPH and BPH senarios along the entire chromosome, respectively. In addition, giving a list of fractions, e.g. 0.2,0.4,0.6, would create a batch of simulations._ |
+| `--scenarios <LIST OF STRINGS>` | _The simulation supports four scenarios: monosomy/disomy/SPH/BPH. Giving a list of scenarios, e.g. SPH,BPH would create a batch of simulations._ |
+| `--output-filename <FILENAME>` | _The output filename. The default filename is a combination of three obs filenames._ |
 
 ## Create haploid-like observation table using phased genotypes from VCF files.
 
