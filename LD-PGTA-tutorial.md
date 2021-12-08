@@ -4,10 +4,10 @@
 [What is LD-PGTA?](#background)
 
 #### Tutorial
-[Step 1: Sequence alignment](#seq_alignment) \
-[Step 2: Construction of the reference panel](#ref_panel) \
-[Step 3: Tabulation of allele observations at known SNPs](#obs_tab) \
-[Step 4: Model comparison with log likelihood ratios](#aneuploidy_test)
+[Stage 1: Sequence alignment](#seq_alignment) \
+[Stage 2: Construction of the reference panel](#ref_panel) \
+[Stage 3: Tabulation of allele observations at known SNPs](#obs_tab) \
+[Stage 4: Model comparison with log likelihood ratios](#aneuploidy_test)
 
 #### Additional documentation
 [Simulating various forms of trisomy](#simulate) \
@@ -21,7 +21,7 @@ Extra or missing chromosomes—a phenomenon termed aneuploidy—frequently arise
 
 
 
-# Sequence alignment #
+# Stage 1: Sequence alignment #
 <a name="seq_alignment"/>
 
 ## Convert the sequence SRR6676163 from SRA to FASTQ ##
@@ -131,7 +131,7 @@ In addition, the following flags are supported:
 | `--output-directory <PATH>` | _The directory in which the reference panel would be created._ |
 | `--force-module cyvcf2/bcftools/pysam`| _By deafult cyvcf2 module would be used. This allows to use pysam or bcftools instead._ |
 
-# Tabulation of allele observations at known SNPs #
+# Stage 3: Tabulation of allele observations at known SNPs #
 <a name="obs_tab"/>
 
 The script `MAKE_OBS_TAB.py` uses a BAM file, which is aligned and sorted, as well as an IMPUTE2 legend file.
@@ -155,7 +155,7 @@ where the first argument is the filename of the BAM file, containing reads mappe
 
 * In order to use the script, the Python module Pysam (v0.15.4) must be installed. Pysam is a lightweight wrapper of the htslib C-API, allowing our script to read SAM/BAM files. For more information check [ pysam-developers / pysam ](https://github.com/pysam-developers/pysam) and also [pysam: htslib interface for python](https://pysam.readthedocs.io/en/latest/index.html).
 
-# Model comparison with log likelihood ratios #
+# Stage 4: Model comparison with log likelihood ratios #
 <a name="aneuploidy_test"/>
 
 The script `ANEUPLOIDY_TEST.py` builds a dictionary that lists linkage disequilibrium (LD) blocks that contain at least two meaningful reads and gives the associated log-likelihood BPH/SPH ratio (LLR). BPH (Both Parental Homologs) describes to the presence of three unmatched haplotypes, while SPH (Single Parental Homolog) describes the presence of two identical haplotypes, with an additional unmatched haplotype. Finally, the script analyzes the dictionary and reports summary statistics, including the mean LLR, the standard error, the number of informative genomic windows and the fraction of genomic windows with a negative LLR.
