@@ -7,7 +7,7 @@
 [Stage 1: Sequence alignment](#seq_alignment) \
 [Stage 2: Construction of the reference panel](#ref_panel) \
 [Stage 3: Tabulation of allele observations at known SNPs](#obs_tab) \
-[Stage 4: Model comparison with log likelihood ratios](#aneuploidy_test)
+[Stage 4: Model comparison with log likelihood ratios](#aneuploidy_test) \
 [Stage 5: Plot log-likelihood ratio vs. chromosomal position](#plot_llr)
 
 #### Additional documentation
