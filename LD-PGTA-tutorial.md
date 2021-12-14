@@ -8,6 +8,7 @@
 [Stage 2: Construction of the reference panel](#ref_panel) \
 [Stage 3: Tabulation of allele observations at known SNPs](#obs_tab) \
 [Stage 4: Model comparison with log likelihood ratios](#aneuploidy_test)
+[Stage 5: Plot log-likelihood ratio vs. chromosomal position](#plot_llr)
 
 #### Additional documentation
 [Simulating various forms of trisomy](#simulate) \
@@ -185,6 +186,21 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 <a name="simulate"/>
 
 To further demonstrate and evaluate LD-PGTA and other methods, it can be useful to simulate trisomies (as well as other ploidy configurations) with various haplotype patterns. This can be accomplished by drawing haplotypes from a reference panel such as the 1000 Genomes Project, and mixing them in defined proportions.
+
+# Stage 5: Plotting log-likelihood ratios vs. chromosomal position. #
+
+The script `PLOT_PANEL.py` plots log-likelihood ratio vs. chromosomal position from a LLR file.
+
+As demonstration, we run the script with the following arguments and flags:
+
+`python3 PLOT_PANEL.py SRR6676163.LLR.p`,
+
+where the first argument is the filename of a pickle file created by ANEUPLOIDY_TEST, containing likelihoods to observese various
+aneuploidy landscapes.  In addition, the following flags are supported:
+
+| Optional argument  | Description |
+| --- | --- |
+| '--pairs'| _Plots the LLR between scenario A and scenario B along the chromosome, e.g BPH,SPH. In addition, giving a list of cases, e.g. \"BPH,SPH SPH,MONOSOMY\" would plot the LLR of each pair._|
 
 ## Creating mixtures of haploid sequences ##
 
