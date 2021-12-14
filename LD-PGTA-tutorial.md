@@ -187,7 +187,7 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 
 To further demonstrate and evaluate LD-PGTA and other methods, it can be useful to simulate trisomies (as well as other ploidy configurations) with various haplotype patterns. This can be accomplished by drawing haplotypes from a reference panel such as the 1000 Genomes Project, and mixing them in defined proportions.
 
-# Stage 5: Plotting log-likelihood ratios vs. chromosomal position. #
+# Stage 5: Plot log-likelihood ratios vs. chromosomal position. #
 <a name="plot_llr"/>
 
 The script `PLOT_PANEL.py` plots log-likelihood ratio vs. chromosomal position from a LLR file.
