@@ -201,7 +201,7 @@ aneuploidy landscapes.  In addition, the following flags are supported:
 
 | Optional argument  | Description |
 | --- | --- |
-| '--pairs'| _Plots the LLR between scenario A and scenario B along the chromosome, e.g BPH,SPH. In addition, giving a list of cases, e.g. \"BPH,SPH SPH,MONOSOMY\" would plot the LLR of each pair._|
+| `--pairs`| _Plots the LLR between scenario A and scenario B along the chromosome, e.g BPH,SPH. In addition, giving a list of cases, e.g. \"BPH,SPH SPH,MONOSOMY\" would plot the LLR of each pair._|
 
 ## Creating mixtures of haploid sequences ##
 
