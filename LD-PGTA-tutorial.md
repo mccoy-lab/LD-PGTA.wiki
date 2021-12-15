@@ -182,11 +182,6 @@ where the first argument is the filename of a pickle file created by MAKE_OBS_TA
 
 * The presence of the Python module gmpy2 accelerates performance of this script. gmpy2 is an implementation of a standard GMP (GNU Multiple Precision Arithmetic Library) and supports arbitrary precision integers. For more information check [ gmpy2 ](https://pypi.org/project/gmpy2/) and also [gmpy2’s documentation](https://gmpy2.readthedocs.io/).
 
-# Simulating various forms of trisomy #
-<a name="simulate"/>
-
-To further demonstrate and evaluate LD-PGTA and other methods, it can be useful to simulate trisomies (as well as other ploidy configurations) with various haplotype patterns. This can be accomplished by drawing haplotypes from a reference panel such as the 1000 Genomes Project, and mixing them in defined proportions.
-
 # Stage 5: Plot log-likelihood ratios vs. chromosomal position. #
 <a name="plot_llr"/>
 
@@ -203,6 +198,12 @@ aneuploidy landscapes.  In addition, the following flags are supported:
 | --- | --- |
 | `--pairs` | _Plots the LLR between scenario A and scenario B along the chromosome. The possible pairs are: BPH,DISOMY; DISOMY,SPH; SPH,MONOSOMY; DISOMY,MONOSOMY; BPH,SPH. In addition, giving a list of pairs would plot the LLR of each pair in the same figure, e.g. "BPH,SPH SPH,MONOSOMY". The default value is BPH,SPH._ |
 | `--bins` | _The numbers of bins the chromosome is divided into. The default value is 10._ |
+
+# Simulating various forms of trisomy #
+<a name="simulate"/>
+
+To further demonstrate and evaluate LD-PGTA and other methods, it can be useful to simulate trisomies (as well as other ploidy configurations) with various haplotype patterns. This can be accomplished by drawing haplotypes from a reference panel such as the 1000 Genomes Project, and mixing them in defined proportions.
+
 ## Creating mixtures of haploid sequences ##
 
 The script MIX_HAPLOIDS.py simulates observed bases at known SNP positions from an aneuploid cell, based on mixtures of haploid sequences. The simulation supports various aneuploidy configurations:
