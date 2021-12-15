@@ -201,8 +201,8 @@ aneuploidy landscapes.  In addition, the following flags are supported:
 
 | Optional argument  | Description |
 | --- | --- |
-| `--pairs`| _Plots the LLR between scenario A and scenario B along the chromosome, e.g BPH,SPH. In addition, giving a list of cases, e.g. \"BPH,SPH SPH,MONOSOMY\" would plot the LLR of each pair._|
-
+| `--pairs` | _Plots the LLR between scenario A and scenario B along the chromosome. The possible pairs are: BPH,DISOMY; DISOMY,SPH; SPH,MONOSOMY; DISOMY,MONOSOMY; BPH,SPH. In addition, giving a list of pairs would plot the LLR of each pair in the same figure, e.g. "BPH,SPH SPH,MONOSOMY". The default value is BPH,SPH._ |
+| `--bins` | _The numbers of bins the chromosome is divided into. The default value is 10._ |
 ## Creating mixtures of haploid sequences ##
 
 The script MIX_HAPLOIDS.py simulates observed bases at known SNP positions from an aneuploid cell, based on mixtures of haploid sequences. The simulation supports various aneuploidy configurations:
