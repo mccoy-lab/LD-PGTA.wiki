@@ -13,7 +13,8 @@
 #### Additional documentation
 [Simulating various forms of trisomy](#simulate) \
 [Description of the IMPUTE2 format for reference panels](#IMPUTE2) \
-[Generating IMPUTE2 reference panels from a VCF file](#"VCF2IMPUTE")
+[Generating IMPUTE2 reference panels from a VCF file](#"VCF2IMPUTE") \
+[Dependencies](#"Dependencies")
 
 # What is LD-PGTA? #
 <a name="background"/>
