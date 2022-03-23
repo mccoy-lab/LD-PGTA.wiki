@@ -379,7 +379,7 @@ The next step is to convert the reference panel VCF to BCF format:
 `--phased \`\
 `--exclude 'AN!=2*N_SAMPLES' \`\
 `--output-file chr21_EUR_panel.bcf \`\
-`--output-type u`\
+`--output-type u`
 
 The arguments that were used:
 
