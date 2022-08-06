@@ -7,8 +7,9 @@
 [Stage 1: Sequence alignment](#seq_alignment) \
 [Stage 2: Construction of the reference panel](#ref_panel) \
 [Stage 3: Tabulation of allele observations at known SNPs](#obs_tab) \
-[Stage 4: Model comparison with log likelihood ratios](#aneuploidy_test) \
-[Stage 5: Plot log-likelihood ratio vs. chromosomal position](#plot_llr)
+[Stage 4: Generating the statistical models](#models) \
+[Stage 5: Model comparison with log likelihood ratios](#aneuploidy_test) \
+[Stage 6: Plot log-likelihood ratio vs. chromosomal position](#plot_llr)
 
 #### Additional documentation
 [Simulating various forms of trisomy](#simulate) \
@@ -160,7 +161,20 @@ where the first argument is the filename of the BAM file, containing reads mappe
 
 * In order to use the script, the Python module Pysam (v0.18.0) must be installed. Pysam is a lightweight wrapper of the htslib C-API, allowing our script to read SAM/BAM files. For more information check [ pysam-developers / pysam ](https://github.com/pysam-developers/pysam) and also [pysam: htslib interface for python](https://pysam.readthedocs.io/en/latest/index.html).
 
-# Stage 4: Model comparison with log likelihood ratios #
+# Stage 4: Generating the statistical models #
+<a name="models"/>
+
+The script `BUILD_STATISTICAL_MODEL.py` generates a file that encodes efficiently all the statistical models for up to N reads.
+, which are required for the next step (running the script `ANEUPLOIDY_TEST.py`. The script builds statistical models for 4 scenarios, namely, BPH, SPH, disomy and monosomy, where BPH (Both Parental Homologs) correspond to the presence of three unmatched
+haplotypes, while SPH (Single Parental Homolog) correspond to chromosome gains involving identical homologs.
+
+As demonstration, we run the script with the following arguments and flags:
+
+`python3 MAKE_STATISTICAL_MODEL.py 12`,
+
+where the first argument is the maximal number of sampled reads that the statistical model supports. The number of terms in the statistical models grows exponentially as the number of sampled reads increases. Thus, we recommend to generate the statistical models for up to 12 sampled reads.
+
+# Stage 5: Model comparison with log likelihood ratios #
 <a name="aneuploidy_test"/>
 
 The script `ANEUPLOIDY_TEST.py` builds a dictionary that lists linkage disequilibrium (LD) blocks that contain at least three meaningful reads and gives the associated log-likelihood BPH/SPH ratio (LLR). BPH (Both Parental Homologs) describes to the presence of three unmatched haplotypes, while SPH (Single Parental Homolog) describes the presence of two identical haplotypes, with an additional unmatched haplotype. Finally, the script analyzes the dictionary and reports summary statistics, including the mean LLR, the standard error, the number of informative genomic windows and the fraction of genomic windows with a negative LLR.
@@ -189,7 +203,7 @@ In addition, the following optional arguments are supported:
 
 * When the python module `gmpy2` is present, the script would use its implementation of `popcount` to boost performance. `gmpy2` is an implementation of a standard GMP (GNU Multiple Precision Arithmetic Library) and supports arbitrary precision integers. For more information check [ gmpy2 ](https://pypi.org/project/gmpy2/) and also [gmpy2’s documentation](https://gmpy2.readthedocs.io/).
 
-# Stage 5: Plot log-likelihood ratios vs. chromosomal position. #
+# Stage 6: Plot log-likelihood ratios vs. chromosomal position. #
 <a name="plot_llr"/>
 
 The script `PLOT_PANEL.py` plots log-likelihood ratio vs. chromosomal position from a LLR file.
